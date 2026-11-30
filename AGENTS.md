@@ -1,6 +1,6 @@
 # Projekt-Regeln (biochar)
 
-Ergänzt die gemeinsamen Regeln aller Projekte (`~/.claude/CLAUDE.md` → `~/ai_dev_workflow_global/rules/RULES.md`, gleiche Abschnittsnummern); bei Widerspruch gilt diese Datei, Sicherheit (§0) hat immer Vorrang. Angelegt am 2026-10-22 von Hand nach dem Muster von `projects.py new`; liegt als eigenes Repo `~/__project_biochar` neben dev_ws, Remote `git@github.com:lu4k87/__project_biochar.git`.
+Ergänzt die gemeinsamen Regeln aller Projekte (`~/.claude/CLAUDE.md` → `~/mk_dev/ai_dev_workflow_global/rules/RULES.md`, gleiche Abschnittsnummern); bei Widerspruch gilt diese Datei, Sicherheit (§0) hat immer Vorrang. Angelegt am 2026-10-22 von Hand nach dem Muster von `projects.py new`; liegt als eigenes Repo `~/mk_dev/__project_biochar` neben dev_ws, Remote `git@github.com:lu4k87/__project_biochar.git`.
 
 ## 0. Sicherheit
 - **Arbeitsstand des Users nicht anfassen:** Server des Users auf Port 8470 laufen lassen; Tests mit eigener Instanz auf anderem Port.
