@@ -124,6 +124,22 @@ async function test(name, fn) {
     run_(q, 4, 10);
     assert.equal(q.get().id, 'eco');
   });
+  await test('Stufen-Skalierung: Sparsam/Leicht ohne SSAO/Schärfung/Schatten, Mittel → Fein monoton höher', async () => {
+    const { QUALITY } = await import(`../web/js/quality.js?run=${++run}`);
+    assert.equal(QUALITY[0].ssaoTaps, 0);
+    assert.equal(QUALITY[0].sharpen, 0);
+    assert.equal(QUALITY[0].shadowPx, 0);
+    assert.equal(QUALITY[1].ssaoTaps, 0);
+    assert.equal(QUALITY[1].sharpen, 0);
+    for (let i = 1; i < QUALITY.length; i++) {
+      assert(QUALITY[i].mesoRes >= QUALITY[i - 1].mesoRes, 'mesoRes monoton');
+      assert(QUALITY[i].aniso >= QUALITY[i - 1].aniso, 'aniso monoton');
+      assert(QUALITY[i].ssaoTaps >= QUALITY[i - 1].ssaoTaps, 'ssaoTaps monoton');
+      assert(QUALITY[i].shadowPx >= QUALITY[i - 1].shadowPx, 'shadowPx monoton');
+    }
+    assert.equal(QUALITY[3].mesoRes, 1);
+    assert(QUALITY[3].ssaoTaps > QUALITY[2].ssaoTaps, 'Fein mehr SSAO-Taps als Mittel');
+  });
   if (failed) { console.log(`\n${failed} Test(s) fehlgeschlagen`); process.exit(1); }
   console.log('\nAlle Tests bestanden');
 })();
