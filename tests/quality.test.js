@@ -50,7 +50,7 @@ async function test(name, fn) {
   });
   await test('Erkennung: schwaches Gerät startet Auto in Sparsam, feste Wahl bleibt', async () => {
     const gl = { getExtension: () => null, getParameter: () => 'SwiftShader', RENDERER: 0 };
-    globalThis.navigator = { deviceMemory: 8, hardwareConcurrency: 8 };
+    Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { deviceMemory: 8, hardwareConcurrency: 8 } }); // ab Node 21 nur lesbar
     let q = await fresh();
     q.detect(gl);
     assert.equal(q.get().id, 'eco');
