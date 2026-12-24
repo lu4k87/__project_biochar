@@ -2,3 +2,4 @@
 - [Headless-Prüfung per CDP](headless-cdp-check.md) — Zeitpunkte, Hell/Dunkel, reduced-motion per CDP statt --timeout; `tests/pyro_overlay_check.py`
 - [Browser-Cache nach Änderung](browser-cache-after-change.md) — index.html + JS geändert → offener Browser mischt alt/neu, zeigt WebGL-Fehlseite; harter Reload Strg+Shift+R
 - [Vorschau-Aufnahmen mit ?dev](preview-shots-with-dev.md) — Varianten der 3D-Ebenen als echte Aufnahmen: `?dev` + `tests/shots_cdp.py` (CDP); `preview/capture.py` lädt die WebGL-Seite nicht fertig
+- [GPU-Zeit unter Fremdlast](gpu-time-under-load.md) — alt/neu in abwechselnden Runden, schnellstes Zehntel statt Median; Richtwerte je Ebene
