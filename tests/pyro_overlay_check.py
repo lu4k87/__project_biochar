@@ -87,6 +87,7 @@ try:
             click('.tl-chapters button[data-k="1"]')
             st, k = wait(lambda s: s['T'] == '100 °C' and s['playing'] == 'false', 4)
             line += f" · Kapitel Trocknung → {st['T']} {k}s"
+            time.sleep(0.3)   # Anzeige rundet schon auf 100 °C, während die Szene noch ≈ 60 ms gleitet – dann spielt ▶ gewollt von vorn
             click('#btn-play')   # weiter ab dem Ist-Punkt, nicht ab 25 °C
             st, r = wait(lambda s: s['playing'] == 'true', 3)
             first = deg(st['T'])

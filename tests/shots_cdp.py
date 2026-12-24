@@ -22,7 +22,7 @@ try:
         except Exception: time.sleep(0.2)
     page = next(t for t in targets if t['type'] == 'page')
     ws = websocket.create_connection(page['webSocketDebuggerUrl'], suppress_origin=True); ws.settimeout(60)
-    seq = 0; events = []
+    seq = 0; events = []; bad = 0
     def call(method, params=None):
         global seq; seq += 1; ws.send(json.dumps({'id': seq, 'method': method, 'params': params or {}}))
         while True:
@@ -58,9 +58,13 @@ try:
                 json.dump({'scale': sc, 'clip': True, 'css': [round(x1 - x0), round(y1 - y0)], 'texts': []}, open(f"{OUT}/{s['name']}.shot.json", 'w'))
         data = call('Page.captureScreenshot', params)['data']
         open(f"{OUT}/{s['name']}.png", 'wb').write(base64.b64decode(data))
-        errs = [e for e in events if e['method'] in ('Runtime.exceptionThrown',) or (e['method'] == 'Log.entryAdded' and e['params']['entry']['level'] == 'error')]
+        # console.error zaehlt mit: three.js meldet Shader-Fehler nur dort, die Flaeche fehlt dann einfach im Bild (Zellwand, 2026-12-24)
+        errs = [e for e in events if e['method'] == 'Runtime.exceptionThrown' or (e['method'] == 'Log.entryAdded' and e['params']['entry']['level'] == 'error')
+                or (e['method'] == 'Runtime.consoleAPICalled' and e['params']['type'] == 'error')]
+        bad += bool(errs) or not ok
         print(f"{s['name']}: {'ok' if ok else 'NICHT READY'} {time.time() - t0:.1f} s · Fehler {len(errs)}" + (' · ' + str(errs[0])[:160] if errs else ''), flush=True)
 finally:
     chrome.terminate(); chrome.wait()
     if server: server.terminate(); server.wait()
     shutil.rmtree(PROFILE, ignore_errors=True)
+sys.exit(1 if bad else 0)
